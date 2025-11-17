@@ -1,0 +1,17 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django / Python
+db.sqlite3
+*.log
+.env
+
+# IDEs
+.vscode/
+.idea/
+
+# Frontend assets
+build/
+node_modules/

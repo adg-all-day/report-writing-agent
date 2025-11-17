@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Report Writing Agent</title>
+    <link rel="stylesheet" href="{% static 'reporting/css/styles.css' %}">
+    <script defer src="{% static 'reporting/js/app.js' %}"></script>
+</head>
+<body>
+    <header class="app-header">
+        <h1>Report Writing Agent</h1>
+        <p class="subtitle">Generate outline, iterate, and draft sections with AI assistance.</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Start a Report</h2>
+            <form id="session-form" class="form-grid">
+                <label>
+                    Topic
+                    <input type="text" name="topic" required placeholder="e.g. Renewable energy market outlook">
+                </label>
+                <label>
+                    Description
+                    <textarea name="description" rows="4" placeholder="Add any background context, target audience, or goals."></textarea>
+                </label>
+                <button type="submit" class="primary">Generate Outline</button>
+            </form>
+            <div id="session-status" class="status-message"></div>
+        </section>
+
+        <section id="outline-section" class="card hidden">
+            <div class="card-header">
+                <h2>Outline Review</h2>
+                <span id="session-status-badge" class="badge"></span>
+            </div>
+            <p>
+                Review or edit the proposed outline below. Update chapter and section names or goals directly.
+                When satisfied, click “Start Drafting” to move into guided section writing.
+            </p>
+            <div class="outline-controls">
+                <button id="add-chapter" class="secondary small">Add Chapter</button>
+            </div>
+            <div id="outline-container" class="outline-list"></div>
+            <div class="button-row">
+                <button id="save-outline" class="secondary">Save Outline Changes</button>
+                <button id="start-drafting" class="primary">Start Drafting</button>
+            </div>
+        </section>
+
+        <section id="drafting-section" class="card hidden">
+            <div class="card-header">
+                <h2>Drafting Assistant</h2>
+                <span id="drafting-progress" class="badge"></span>
+            </div>
+            <div id="current-section-panel" class="panel">
+                <h3 id="current-section-title"></h3>
+                <p id="current-section-goals"></p>
+                <form id="section-form" class="form-grid">
+                    <label>
+                        Instructions for this section
+                        <textarea name="instructions" rows="4" placeholder="Key messages, tone, audience, etc."></textarea>
+                    </label>
+                    <label>
+                        Data sources (comma separated or one per line)
+                        <textarea name="data_sources" rows="3" placeholder="Links, file names, datasets..."></textarea>
+                    </label>
+                    <button type="submit" class="primary">Draft Section</button>
+                </form>
+            </div>
+            <div id="drafting-empty" class="hidden">
+                <p>No sections awaiting input. You can review the compiled report below.</p>
+            </div>
+        </section>
+
+        <section id="report-output" class="card hidden">
+            <div class="card-header">
+                <h2>Compiled Report</h2>
+                <div class="header-actions">
+                    <button id="copy-report" class="secondary small">Copy to Clipboard</button>
+                    <button id="download-docx" class="secondary small">Download Word</button>
+                </div>
+            </div>
+            <div id="report-content" class="report"></div>
+        </section>
+
+        <section id="edit-section" class="card hidden">
+            <div class="card-header">
+                <h2>Edit Section</h2>
+                <span id="edit-section-badge" class="badge"></span>
+            </div>
+            <p id="edit-section-context" class="context-text"></p>
+            <div class="form-grid">
+                <label>
+                    Section content (manual edit)
+                    <textarea id="manual-content" rows="8"></textarea>
+                </label>
+                <div class="button-row">
+                    <button id="save-manual-edit" class="primary">Save Manual Changes</button>
+                    <button id="cancel-edit" class="secondary">Cancel</button>
+                </div>
+            </div>
+            <hr class="divider">
+            <h3>Regenerate with AI</h3>
+            <div class="form-grid">
+                <label>
+                    Refined instructions
+                    <textarea id="edit-instructions" rows="4" placeholder="Clarify how you want the AI to revise this section."></textarea>
+                </label>
+                <label>
+                    Data sources (comma separated or one per line)
+                    <textarea id="edit-data-sources" rows="3"></textarea>
+                </label>
+                <div class="button-row">
+                    <button id="regenerate-section" class="secondary">Regenerate with AI</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+</body>
+</html>
